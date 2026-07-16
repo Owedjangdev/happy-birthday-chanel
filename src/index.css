@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/*
+  Happy Birthday Chanel — thème "blush & or".
+  Direction : éditorial chaleureux, crème + prune + accents dorés.
+*/
+
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Palette */
+  --color-cream: #fbf3ea;
+  --color-blush: #f4dfd4;
+  --color-petal: #efc9be;
+  --color-wine: #3f1622;
+  --color-plum: #6d2740;
+  --color-rose: #c04d6a;
+  --color-rose-soft: #d97891;
+  --color-gold: #bd8a2c;
+  --color-gold-soft: #e0b352;
+}
+
+html,
+body,
+#root {
+  min-height: 100svh;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-wine);
+  background: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Grain léger pour la profondeur, appliqué via .grain */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
